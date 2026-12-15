@@ -4,11 +4,12 @@ namespace Core.Specifications;
 
 public class ProductSpecification : BaseSpecification<Product>
 {
-    public ProductSpecification(string? brand, string? type, string? sort) :
-        base(p => (string.IsNullOrWhiteSpace(brand) || p.Brand == brand) 
-        && (string.IsNullOrWhiteSpace(type) || p.Type == type))
+    public ProductSpecification(ProductSpecParams specParams) : base(p =>
+        (specParams.Brands.Count == 0 || specParams.Brands.Contains(p.Brand)) &&
+        (specParams.Types.Count == 0 || specParams.Types.Contains(p.Type)))
+        
     {
-        switch (sort)
+        switch (specParams.Sort)
         {
             case "priceAsc":
                 AddOrderBy(p => p.Price);
