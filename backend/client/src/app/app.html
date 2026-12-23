@@ -2,9 +2,20 @@
 
 <div class="container pt-26 mx-10">
     <h1 class="text-3xl font-bold underline">Welcome to {{ title() }}</h1>
-    <ul>
-        @for (product of products(); track product.id) {
-            <li>{{ product.name }}</li>
-        }
-    </ul>
+
+    @if (productsResource.isLoading()) {
+        <p>Loading ...</p>
+    }
+
+    @if (productsResource.value()) {
+        <ul>
+            @for (product of productsResource.value().data; track product.id) {
+                <li>{{ product.name }}</li>
+            }
+        </ul>
+    }
+
+    @if (productsResource.error()) {
+        <span class="text-error">Failed to load products.</span>
+    }
 </div>
