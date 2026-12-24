@@ -1,14 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Header } from './layout/header/header';
-import { ShopService } from '../core/shop.service';
+import { Shop } from '../features/shop/shop';
 
 @Component({
-  imports: [Header],
+  imports: [Header, Shop],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('Skinet');
-  protected shopService = inject(ShopService);
 }

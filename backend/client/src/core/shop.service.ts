@@ -8,5 +8,5 @@ import { environment } from '../environments/environment';
 export class ShopService {
   private baseUrl = environment.baseUrl;
   readonly productsResource = 
-    httpResource<Pagination<Product>>(() => `${this.baseUrl}/products`);
+    httpResource<Pagination<Product>>(() => `${this.baseUrl}/products?pageSize=20`);
 }
