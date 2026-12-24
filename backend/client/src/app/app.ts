@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Header } from './layout/header/header';
-import { httpResource } from '@angular/common/http';
+import { ShopService } from '../core/shop.service';
 
 @Component({
   imports: [Header],
@@ -9,7 +9,6 @@ import { httpResource } from '@angular/common/http';
   templateUrl: './app.html',
 })
 export class App {
-  private baseUrl = 'https://localhost:5001/api';
   protected readonly title = signal('Skinet');
-  protected productsResource = httpResource<any>(() => `${this.baseUrl}/products`);
+  protected shopService = inject(ShopService);
 }

@@ -1,0 +1,12 @@
+import { httpResource } from '@angular/common/http';
+import { Service } from '@angular/core';
+import { Pagination } from '../shared/pagination.model';
+import { Product } from './products.model';
+import { environment } from '../environments/environment';
+
+@Service()
+export class ShopService {
+  private baseUrl = environment.baseUrl;
+  readonly productsResource = 
+    httpResource<Pagination<Product>>(() => `${this.baseUrl}/products`);
+}
