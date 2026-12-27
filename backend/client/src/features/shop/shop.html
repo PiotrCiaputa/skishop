@@ -1,5 +1,18 @@
-<div class="grid grid-cols-5 gap-4">
-    @for (product of shopService.productsResource.value()?.data; track product.id) {
-        <app-product-item [product]="product" />
-    }
+<div class="flex flex-col gap-3">
+    <div class="flex justify-between items-center">
+        <button mat-stroked-button (click)="openFiltersDialog()">
+            <mat-icon>filter_list</mat-icon>
+            Filters
+        </button>
+        <button mat-stroked-button class="text-center">
+            <mat-icon class="-mr-2!">refresh</mat-icon>
+        </button>
+    </div>
+    <div class="grid grid-cols-5 gap-4">
+        @for (product of shopService.productsResource.value()?.data; track product.id) {
+            <app-product-item [product]="product" />
+        }
+    </div>
 </div>
+
+
