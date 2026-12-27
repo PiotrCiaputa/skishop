@@ -5,6 +5,10 @@
                 <mat-icon>filter_list</mat-icon>
                 Filters
             </button>
+            <button mat-stroked-button [matMenuTriggerFor]="sortMenu">
+                <mat-icon>sort_by_alpha</mat-icon>
+                Sort
+            </button>
             <button mat-stroked-button class="text-center">
                 <mat-icon class="-mr-2!">refresh</mat-icon>
             </button>
@@ -16,5 +20,18 @@
         }
     </div>
 </div>
+
+<mat-menu #sortMenu>
+    <mat-selection-list [multiple]="false" (selectionChange)="onSortChange($event)">
+        @for (sort of sortOptions; track $index) {
+            <mat-list-option 
+                [value]="sort.value"
+                [selected]="shopService.selectedSort() === sort.value"
+            >
+                {{sort.name}}
+            </mat-list-option>
+        }
+    </mat-selection-list>
+</mat-menu>
 
 

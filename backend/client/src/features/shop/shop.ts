@@ -5,9 +5,19 @@ import { MatDialog } from '@angular/material/dialog';
 import { FiltersDialog } from './filters-dialog/filters-dialog';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatMenuTrigger, MatMenu } from '@angular/material/menu';
+import { MatSelectionList, MatListOption, MatSelectionListChange } from '@angular/material/list';
 
 @Component({
-  imports: [ProductItem, MatButton, MatIcon],
+  imports: [
+    ProductItem,
+    MatButton,
+    MatIcon,
+    MatMenuTrigger,
+    MatMenu,
+    MatSelectionList,
+    MatListOption
+  ],
   selector: 'app-shop',
   styleUrl: './shop.css',
   templateUrl: './shop.html',
@@ -15,6 +25,18 @@ import { MatIcon } from '@angular/material/icon';
 export class Shop {
   protected shopService = inject(ShopService);
   private dialogService = inject(MatDialog);
+  protected sortOptions = [
+    {name: 'Alphabetical', value: 'name'},
+    {name: 'Price: Low-High', value: 'priceAsc'},
+    {name: 'Price: High-Low', value: 'priceDesc'}
+  ];
+
+  onSortChange(event: MatSelectionListChange) {
+    const selectedOption = event.options[0];
+    if (selectedOption) {
+      this.shopService.selectedSort.set(selectedOption.value);
+    }
+  }
 
   openFiltersDialog(){
     const dialogRef = this.dialogService.open(FiltersDialog, {
