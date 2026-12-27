@@ -17,9 +17,14 @@ export class Shop {
   private dialogService = inject(MatDialog);
 
   openFiltersDialog(){
-    this.dialogService.open(FiltersDialog, {
+    const dialogRef = this.dialogService.open(FiltersDialog, {
       width: '500px',
       height: '500px'
+    })
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log(result);
+      }
     })
   }
 }
