@@ -3,9 +3,10 @@ import { ShopService } from '../../../core/shop.service';
 import { MatDivider } from '@angular/material/divider';
 import { MatSelectionList, MatListOption } from '@angular/material/list';
 import { MatDialogRef } from '@angular/material/dialog';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [MatDivider, MatSelectionList, MatListOption],
+  imports: [MatDivider, MatSelectionList, MatListOption, MatButton],
   selector: 'app-filters-dialog',
   styleUrl: './filters-dialog.css',
   templateUrl: './filters-dialog.html',

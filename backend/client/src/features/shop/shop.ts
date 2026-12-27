@@ -23,7 +23,8 @@ export class Shop {
     })
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        console.log(result);
+        this.shopService.selectedBrands.set(result.selectedBrands);
+        this.shopService.selectedTypes.set(result.selectedTypes);
       }
     })
   }

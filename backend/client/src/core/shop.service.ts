@@ -1,4 +1,4 @@
-import { httpResource } from '@angular/common/http';
+import { HttpParams, httpResource } from '@angular/common/http';
 import { Service, signal } from '@angular/core';
 import { Pagination } from '../shared/pagination.model';
 import { Product } from './products.model';
@@ -11,7 +11,22 @@ export class ShopService {
   selectedTypes = signal<string[]>([]);
 
   readonly productsResource = 
-    httpResource<Pagination<Product>>(() => `${this.baseUrl}/products?pageSize=20`);
+    httpResource<Pagination<Product>>(() => {
+      const brands = this.selectedBrands();
+      const types = this.selectedTypes();
+
+      let params = new HttpParams();
+
+      if (brands.length > 0) params = params.append('brands', brands.join(','));
+      if (types.length > 0) params = params.append('types', types.join(','));
+
+      params = params.append('pageSize', '20');
+
+      return {
+        url: `${this.baseUrl}/products`,
+        params
+      }
+    });
   
   readonly brandsResource = 
     httpResource<string[]>(() => `${this.baseUrl}/products/brands`);
