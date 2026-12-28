@@ -29,7 +29,7 @@ export class ShopService {
 
       params = params.append('sort', sort);
       params = params.append('pageSize', pageSize);
-      params = params.append('pageNumber', pageNumber);
+      params = params.append('pageIndex', pageNumber);
 
       return {
         url: `${this.baseUrl}/products`,
