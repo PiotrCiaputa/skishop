@@ -10,6 +10,25 @@
             aria-label="select page"
             class="bg-(--sys-container-on-low)!"
         />
+
+        <form
+            (submit)="onSearchChange($event)"
+            class="relative flex items-center flex-1 mx-4"
+        >
+            <input 
+                [formField]="searchForm.searchTerm"
+                class="flex-1 p-4 text-sm border border-gray-300 rounded-lg h-11"
+                placeholder="search"
+            />
+            <button
+                mat-icon-button
+                type="submit"
+                class="absolute inset-y-0 right-10 flex items-center"
+            >
+                <mat-icon>search</mat-icon>
+            </button>
+        </form>
+
         <div class="flex gap-3 items-center">
             <button mat-stroked-button (click)="openFiltersDialog()">
                 <mat-icon>filter_list</mat-icon>
@@ -19,7 +38,7 @@
                 <mat-icon>sort_by_alpha</mat-icon>
                 Sort
             </button>
-            <button mat-stroked-button class="text-center">
+            <button (click)="onReset()" mat-stroked-button class="text-center">
                 <mat-icon class="-mr-2!">refresh</mat-icon>
             </button>
         </div>
