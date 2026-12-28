@@ -3,26 +3,33 @@ import { Service, signal } from '@angular/core';
 import { Pagination } from '../shared/pagination.model';
 import { Product } from './products.model';
 import { environment } from '../environments/environment';
+import { ShopParams } from './shop-params.model';
 
 @Service()
 export class ShopService {
   private baseUrl = environment.baseUrl;
-  selectedBrands = signal<string[]>([]);
-  selectedTypes = signal<string[]>([]);
-  selectedSort = signal<string>('name');
+  shopParams = signal<ShopParams>({
+    brands: [],
+    types: [],
+    sort: 'name',
+    pageNumber: 1,
+    pageSize: 10,
+    search: ''
+  })
 
   readonly productsResource = 
     httpResource<Pagination<Product>>(() => {
-      const brands = this.selectedBrands();
-      const types = this.selectedTypes();
+      const {brands, types, search, sort, pageNumber, pageSize} = this.shopParams();
 
       let params = new HttpParams();
 
       if (brands.length > 0) params = params.append('brands', brands.join(','));
       if (types.length > 0) params = params.append('types', types.join(','));
-      params = params.append('sort', this.selectedSort());
+      if (search) params = params.append('search', search);
 
-      params = params.append('pageSize', '20');
+      params = params.append('sort', sort);
+      params = params.append('pageSize', pageSize);
+      params = params.append('pageNumber', pageNumber);
 
       return {
         url: `${this.baseUrl}/products`,

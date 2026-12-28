@@ -7,7 +7,7 @@
             <mat-selection-list #brandList>
                 @for (brand of shopService.brandsResource.value(); track brand) {
                     <mat-list-option 
-                        [selected]="shopService.selectedBrands().includes(brand)" 
+                        [selected]="shopService.shopParams().brands.includes(brand)" 
                         [value]="brand">{{brand}}
                     </mat-list-option>
                 }
@@ -18,7 +18,7 @@
             <mat-selection-list #typeList>
                 @for (type of shopService.typesResource.value(); track type) {
                     <mat-list-option 
-                        [selected]="shopService.selectedTypes().includes(type)" 
+                        [selected]="shopService.shopParams().types.includes(type)" 
                         [value]="type">{{type}}
                     </mat-list-option>
                 }

@@ -34,7 +34,11 @@ export class Shop {
   onSortChange(event: MatSelectionListChange) {
     const selectedOption = event.options[0];
     if (selectedOption) {
-      this.shopService.selectedSort.set(selectedOption.value);
+      this.shopService.shopParams.update(current => ({
+        ...current,
+        pageNumber: 1,
+        sort: selectedOption.value
+      }));
     }
   }
 
@@ -45,8 +49,16 @@ export class Shop {
     })
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.shopService.selectedBrands.set(result.selectedBrands);
-        this.shopService.selectedTypes.set(result.selectedTypes);
+        this.shopService.shopParams.update(current => ({
+          ...current,
+          pageNumber: 1,
+          brands: result.selectedBrands
+        }));
+        this.shopService.shopParams.update(current => ({
+          ...current,
+          pageNumber: 1,
+          types: result.selectedTypes
+        }));
       }
     })
   }
