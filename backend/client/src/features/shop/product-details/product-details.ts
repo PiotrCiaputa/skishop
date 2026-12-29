@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { environment } from '../../../environments/environment';
+import { httpResource } from '@angular/common/http';
+import { Product } from '../../../core/products.model';
 
 @Component({
   imports: [],
@@ -6,4 +9,10 @@ import { Component } from '@angular/core';
   styleUrl: './product-details.css',
   templateUrl: './product-details.html',
 })
-export class ProductDetails {}
+export class ProductDetails {
+  private baseUrl = environment.baseUrl;
+  id = input<string>();
+
+  productResource = httpResource<Product>(() => this.id() 
+    ? `${this.baseUrl}/products/${this.id()}` : undefined)
+}
