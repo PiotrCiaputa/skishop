@@ -11,7 +11,17 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
       if (err.status === 400) {
-        snackbar.error(err.error.title || err.error);
+        if (err.error?.errors) {
+          const modalStateErrors: string[] = [];
+          for (const key in err.error.errors) {
+            if (err.error.errors[key]) {
+              modalStateErrors.push(err.error.errors[key])
+            }
+          }
+          throw modalStateErrors.flat();
+        } else {
+          snackbar.error(err.error.title || err.error)
+        }
       }
 
       if (err.status === 401) {
